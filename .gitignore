@@ -7,3 +7,8 @@ AGENTPAD-COMEBACK.md
 # Python cache
 __pycache__/
 *.py[cod]
+
+# Generated public assets
+images/IMG_*.JPG
+
+cad/.venv-cadquery/
