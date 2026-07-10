@@ -19,22 +19,22 @@ K1 MODE:
     Useful for cycling Claude Code modes.
 
 K2 LATER:
-    Sends Ctrl+Option+Command+2.
-    Bind this on macOS to agentpad_comeback.sh.
+    Types and runs the comeback-note script.
+    Terminal must be focused.
 
 K3 FOCUS:
-    Sends Ctrl+Option+Command+3.
-    Bind this on macOS to agentpad_timer.sh.
+    Types and runs the 25-minute timer script.
+    Terminal must be focused.
 
 K4 GIT:
-    Sends Ctrl+Option+Command+4.
-    Bind this on macOS to agentpad_git_checkpoint.sh.
+    Types and runs the safe Git checkpoint script.
+    Terminal must be focused.
 
 Long press:
-K1 types /permissions and Enter.
-K2 types agentpad_comeback and Enter.
-K3 types agentpad_timer and Enter.
-K4 types agentpad_git_checkpoint and Enter.
+K1 types /permissions and presses Enter.
+K2 runs the comeback-note script.
+K3 runs a 1-minute test timer.
+K4 sets the current Terminal directory as the active AgentPad repo.
 """
 
 import time
@@ -45,6 +45,7 @@ import usb_hid
 from adafruit_hid.keyboard import Keyboard
 from adafruit_hid.keycode import Keycode
 from adafruit_hid.keyboard_layout_us import KeyboardLayoutUS
+
 
 kbd = Keyboard(usb_hid.devices)
 layout = KeyboardLayoutUS(kbd)
@@ -79,9 +80,16 @@ state = [
 
 
 def send_hotkey(*keys):
+    """Press a keyboard shortcut, then release every key."""
     kbd.press(*keys)
     time.sleep(0.05)
     kbd.release_all()
+
+
+def type_command(command):
+    """Type a Terminal command and press Enter."""
+    layout.write(command)
+    kbd.send(Keycode.ENTER)
 
 
 def handle_short_press(index):
@@ -90,46 +98,47 @@ def handle_short_press(index):
         send_hotkey(Keycode.SHIFT, Keycode.TAB)
 
     elif index == 1:
-        # AgentPad Comeback.
-        send_hotkey(
-            Keycode.CONTROL,
-            Keycode.OPTION,
-            Keycode.COMMAND,
-            Keycode.TWO,
+        # Create a timestamped comeback note.
+        type_command(
+            "bash ~/dev/AgentPad-4/scripts/agentpad_comeback.sh"
         )
 
     elif index == 2:
-        # AgentPad Focus Timer.
-        send_hotkey(
-            Keycode.CONTROL,
-            Keycode.OPTION,
-            Keycode.COMMAND,
-            Keycode.THREE,
+        # Start the normal 25-minute focus timer.
+        type_command(
+            "bash ~/dev/AgentPad-4/scripts/agentpad_timer.sh"
         )
 
     elif index == 3:
-        # AgentPad Git Checkpoint.
-        send_hotkey(
-            Keycode.CONTROL,
-            Keycode.OPTION,
-            Keycode.COMMAND,
-            Keycode.FOUR,
+        # Open the safe Git checkpoint flow.
+        type_command(
+            "bash ~/dev/AgentPad-4/scripts/"
+            "agentpad_git_checkpoint.sh"
         )
 
 
 def handle_long_press(index):
     if index == 0:
-        # Codex permission command.
-        layout.write("/permissions\n")
+        # Open Codex permissions command.
+        type_command("/permissions")
 
     elif index == 1:
-        layout.write("agentpad_comeback\n")
+        # Same comeback action as short press.
+        type_command(
+            "bash ~/dev/AgentPad-4/scripts/agentpad_comeback.sh"
+        )
 
     elif index == 2:
-        layout.write("agentpad_timer\n")
+        # Start a 1-minute timer for testing.
+        type_command(
+            "bash ~/dev/AgentPad-4/scripts/agentpad_timer.sh 1"
+        )
 
     elif index == 3:
-        layout.write("agentpad_git_checkpoint\n")
+        # Save the current Terminal directory as the active repo.
+        type_command(
+            "bash ~/dev/AgentPad-4/scripts/agentpad_set_repo.sh"
+        )
 
 
 while True:
@@ -137,27 +146,39 @@ while True:
 
     for i, switch in enumerate(switches):
         is_pressed = not switch.value
-        s = state[i]
+        switch_state = state[i]
 
-        if is_pressed != s["pressed"]:
-            if now - s["last_change"] < DEBOUNCE_SECONDS:
+        if is_pressed != switch_state["pressed"]:
+            if (
+                now - switch_state["last_change"]
+                < DEBOUNCE_SECONDS
+            ):
                 continue
 
-            s["last_change"] = now
-            s["pressed"] = is_pressed
+            switch_state["last_change"] = now
+            switch_state["pressed"] = is_pressed
 
             if is_pressed:
-                s["press_time"] = now
-                s["handled_long"] = False
-            else:
-                press_duration = now - s["press_time"]
+                switch_state["press_time"] = now
+                switch_state["handled_long"] = False
 
-                if not s["handled_long"] and press_duration < LONG_PRESS_SECONDS:
+            else:
+                press_duration = (
+                    now - switch_state["press_time"]
+                )
+
+                if (
+                    not switch_state["handled_long"]
+                    and press_duration < LONG_PRESS_SECONDS
+                ):
                     handle_short_press(i)
 
-        if is_pressed and not s["handled_long"]:
-            if now - s["press_time"] >= LONG_PRESS_SECONDS:
-                s["handled_long"] = True
+        if is_pressed and not switch_state["handled_long"]:
+            if (
+                now - switch_state["press_time"]
+                >= LONG_PRESS_SECONDS
+            ):
+                switch_state["handled_long"] = True
                 handle_long_press(i)
 
     time.sleep(0.01)
