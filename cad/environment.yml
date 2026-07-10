@@ -1,0 +1,6 @@
+name: agentpad4-cad
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - cadquery=2.8.0
