@@ -86,6 +86,22 @@ def send_hotkey(*keys):
     kbd.release_all()
 
 
+def script_command(script_name, args=""):
+    """Build a host command that uses AGENTPAD_HOME when available."""
+    if args:
+        return (
+            "bash -lc '"
+            "AGENTPAD_HOME=\"${AGENTPAD_HOME:-$HOME/AgentPad}\"; "
+            "bash \"$AGENTPAD_HOME/scripts/"
+            f"{script_name}\" {args}'"
+        )
+    return (
+        "bash -lc '"
+        "AGENTPAD_HOME=\"${AGENTPAD_HOME:-$HOME/AgentPad}\"; "
+        f"bash \"$AGENTPAD_HOME/scripts/{script_name}\"'"
+    )
+
+
 def type_command(command):
     """Type a Terminal command and press Enter."""
     layout.write(command)
@@ -99,22 +115,15 @@ def handle_short_press(index):
 
     elif index == 1:
         # Create a timestamped comeback note.
-        type_command(
-            "bash ~/dev/AgentPad-4/scripts/agentpad_comeback.sh"
-        )
+        type_command(script_command("agentpad_comeback.sh"))
 
     elif index == 2:
         # Start the normal 25-minute focus timer.
-        type_command(
-            "bash ~/dev/AgentPad-4/scripts/agentpad_timer.sh"
-        )
+        type_command(script_command("agentpad_timer.sh"))
 
     elif index == 3:
         # Open the safe Git checkpoint flow.
-        type_command(
-            "bash ~/dev/AgentPad-4/scripts/"
-            "agentpad_git_checkpoint.sh"
-        )
+        type_command(script_command("agentpad_git_checkpoint.sh"))
 
 
 def handle_long_press(index):
@@ -124,21 +133,15 @@ def handle_long_press(index):
 
     elif index == 1:
         # Same comeback action as short press.
-        type_command(
-            "bash ~/dev/AgentPad-4/scripts/agentpad_comeback.sh"
-        )
+        type_command(script_command("agentpad_comeback.sh"))
 
     elif index == 2:
         # Start a 1-minute timer for testing.
-        type_command(
-            "bash ~/dev/AgentPad-4/scripts/agentpad_timer.sh 1"
-        )
+        type_command(script_command("agentpad_timer.sh", "1"))
 
     elif index == 3:
         # Save the current Terminal directory as the active repo.
-        type_command(
-            "bash ~/dev/AgentPad-4/scripts/agentpad_set_repo.sh"
-        )
+        type_command(script_command("agentpad_set_repo.sh"))
 
 
 while True:

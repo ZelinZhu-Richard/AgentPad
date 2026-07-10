@@ -2,7 +2,7 @@
 set -euo pipefail
 
 MINUTES="${1:-25}"
-AGENTPAD_DIR="$HOME/AgentPad"
+AGENTPAD_DIR="${AGENTPAD_HOME:-$HOME/AgentPad}"
 mkdir -p "$AGENTPAD_DIR"
 
 RUN_SCRIPT="$AGENTPAD_DIR/agentpad_timer_run.sh"

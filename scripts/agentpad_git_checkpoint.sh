@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-AGENTPAD_DIR="$HOME/AgentPad"
+AGENTPAD_DIR="${AGENTPAD_HOME:-$HOME/AgentPad}"
 REPO_FILE="$AGENTPAD_DIR/current_repo.txt"
 
 mkdir -p "$AGENTPAD_DIR"
