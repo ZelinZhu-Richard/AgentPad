@@ -12,3 +12,5 @@ __pycache__/
 images/IMG_*.JPG
 
 cad/.venv-cadquery/
+
+demo

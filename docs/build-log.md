@@ -5,11 +5,11 @@ I started by brainstorming my project. This is my first-ever hardware project. I
 Total recorded active time:
 
 - Day 1: 3 hours
-- Day 2-ish: 0 active build time
+- Day 2-ish: 3 hours 
 - Day 3: 3 hours
 - Day 4: 35 minutes
 - Day 5: 6 hours
-- **Total recorded project time: 12 hours 35 minutes**
+- **Total recorded project time: 15 hours 35 minutes**
 
 I kept the writing style casual on purpose because this is how I actually documented myself while building.
 
@@ -29,7 +29,7 @@ Then I slept. (That took about 3 hours.)
 
 Mostly waiting around for parts to arrive.
 
-No active building was done here.
+No active building was done here. But I Cad the box and the design(3h)
 
 ## Day 3 — July 8, 2026
 
