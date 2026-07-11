@@ -35,7 +35,19 @@ No active building was done here. But I Cad the box and the design(3h)
 
 The first batch arrived. I went to the makerspace and printed the case files from CAD.
 
+<img src="../images/case-top-3d-printing.jpg" alt="3D printer producing the red case top" width="600" />
+
+*3D-printing the red case top at the makerspace.*
+
 I tested one MX switch in the printed hole first, then installed all four switches into the top plate in a 2×2 layout.
+
+<img src="../images/switch-fit-check.jpg" alt="Printed test pieces used to check whether the switch and button fit the hole" width="600" />
+
+*Checking whether the switch and button fit the printed hole before assembling the full top plate.*
+
+<img src="../images/top-plate-switches.jpg" alt="Red case top with four blue MX switches installed" width="600" />
+
+*The case top with all four buttons installed.*
 
 | Position | Label | Function |
 | --- | --- | --- |
@@ -46,9 +58,8 @@ I tested one MX switch in the printed hole first, then installed all four switch
 
 The switch stems faced up and their electrical pins faced inward. The first print session plus wiring prep took around 3 hours total.
 
-The Day 3 photos were taken the following day (so they are actually on July 9), which is why the dates look a little shifted.
+The additional top-plate photos below were taken the following day (so they are actually on July 9), which is why the dates look a little shifted.
 
-- `images/top-plate-switches.jpg` — Top plate with all four switches installed for the first full mechanical fit check.
 - `images/top-plate-underside.jpg` — Underside and pin orientation check before wiring.
 - `images/labeled-key-layout.jpg` — Labeled prototype layout and keycap positions.
 
@@ -70,7 +81,9 @@ This test typed `a` on press and confirmed that at least one signal path, firmwa
 
 The main issue in this session was an early bootloader hiccup — at first the Mac saw power but not the `RPI-RP2` drive. I fixed it by holding BOOT and reconnecting correctly.
 
-- `images/one-switch-test.jpg` — One-switch validation right after the bootloader issue fix.
+<img src="../images/one-switch-test.jpg" alt="Button test using the labeled top plate and XIAO RP2040" width="600" />
+
+*Testing a button with the labeled top plate connected to the XIAO RP2040.*
 
 Day 4 cost 35 minutes total.
 
@@ -96,6 +109,12 @@ D3 ---- GIT   ---- GND
 ```
 
 Only one pin from each switch goes to GND. Each signal pin goes separately to D0–D3. A diode matrix was unnecessary because every key has its own GPIO.
+
+One early soldering attempt failed, so I documented it before reworking the connection.
+
+<img src="../images/xiao-soldering-closeup.jpg" alt="Failed soldering attempt on the XIAO RP2040" width="600" />
+
+*The failed soldering attempt on the XIAO RP2040 before I reworked the connection.*
 
 #### Created the four scripts
 
@@ -128,7 +147,6 @@ For LATER, FOCUS, and GIT the host must have Terminal focused because full shell
 #### Visual proof from this phase
 
 - `images/soldering-workbench.jpg` — Workspace and wiring build stage.
-- `images/xiao-soldering-closeup.jpg` — XIAO + header closeup during final assembly.
 - `images/final-product.jpg` — Final assembled product.
 - `images/final-product-top.jpg` — Final product top view with labels.
 
